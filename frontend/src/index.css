@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-paper font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-violet; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-45; }
+  .btn-primary { @apply btn bg-violet text-white hover:bg-violet-dark; }
+  .btn-ghost { @apply btn border border-ink/20 bg-white text-ink hover:border-ink/50; }
+  .btn-danger { @apply btn bg-danger text-white hover:opacity-90; }
+  .field { @apply w-full rounded-lg border border-ink/20 bg-white px-3 py-2.5 text-sm placeholder:text-ink/40; }
+  .label { @apply mb-1 block text-xs font-bold text-ink/70; }
+
+  /* Ticket silhouette: notches cut into the perforation between date block and details. */
+  .ticket { position: relative; }
+  .ticket::before, .ticket::after {
+    content: ''; position: absolute; left: 5.25rem; width: 18px; height: 18px; border-radius: 9999px;
+    background: theme('colors.paper'); transform: translateX(-50%);
+  }
+  .ticket::before { top: -9px; }
+  .ticket::after { bottom: -9px; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
